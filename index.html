@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>untuk pacarku💖💐</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Pacifico&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(
+          135deg,
+          #667eea 0%,
+          #764ba2 25%,
+          #f093fb 50%,
+          #f5576c 75%,
+          #ffd3a5 100%
+        );
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Floating Hearts Background */
+      .floating-hearts {
+        position: fixed;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .heart-float {
+        position: absolute;
+        font-size: 20px;
+        opacity: 0.6;
+        animation: float 8s infinite ease-in-out;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0.6;
+        }
+        50% {
+          transform: translateY(-100px) rotate(180deg);
+          opacity: 0.3;
+        }
+      }
+
+      .heart-float:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .heart-float:nth-child(2) {
+        left: 25%;
+        animation-delay: 2s;
+      }
+      .heart-float:nth-child(3) {
+        left: 40%;
+        animation-delay: 4s;
+      }
+      .heart-float:nth-child(4) {
+        left: 55%;
+        animation-delay: 1s;
+      }
+      .heart-float:nth-child(5) {
+        left: 70%;
+        animation-delay: 3s;
+      }
+      .heart-float:nth-child(6) {
+        left: 85%;
+        animation-delay: 5s;
+      }
+
+      .content-wrapper {
+        position: relative;
+        z-index: 10;
+      }
+
+      .title-text {
+        font-family: "Pacifico", cursive;
+        color: white;
+        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      /* Envelope Container */
+      .envelope-wrapper {
+        position: relative;
+        perspective: 1000px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .envelope {
+        position: relative;
+        width: 320px;
+        height: 200px;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border-radius: 8px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        transition: all 0.5s ease;
+        transform-style: preserve-3d;
+        margin: 0 auto;
+      }
+
+      .envelope:hover {
+        transform: translateY(-10px) rotateX(5deg);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+      }
+
+      .envelope.opening {
+        animation: shake 0.5s ease;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px) rotate(-2deg);
+        }
+        75% {
+          transform: translateX(5px) rotate(2deg);
+        }
+      }
+
+      /* Flap dengan animasi buka */
+      .envelope-flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 100px solid #f5576c;
+        border-radius: 8px 8px 0 0;
+        transform-origin: top center;
+        transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        z-index: 3;
+      }
+
+      .envelope.opening .envelope-flap {
+        transform: rotateX(-180deg);
+      }
+
+      /* Sparkles */
+      .sparkle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0;
+        animation: sparkle 1.5s ease-in-out infinite;
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .sparkle:nth-child(1) {
+        top: 20%;
+        left: 30%;
+        animation-delay: 0s;
+      }
+      .sparkle:nth-child(2) {
+        top: 40%;
+        left: 70%;
+        animation-delay: 0.3s;
+      }
+      .sparkle:nth-child(3) {
+        top: 60%;
+        left: 20%;
+        animation-delay: 0.6s;
+      }
+      .sparkle:nth-child(4) {
+        top: 80%;
+        left: 80%;
+        animation-delay: 0.9s;
+      }
+
+      .heart-icon {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 2.5rem;
+        animation: heartbeat 1.5s ease-in-out infinite;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: translateX(-50%) scale(1);
+        }
+        25% {
+          transform: translateX(-50%) scale(1.2);
+        }
+        50% {
+          transform: translateX(-50%) scale(1);
+        }
+      }
+
+      /* Modal Overlay */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle,
+          rgba(139, 0, 139, 0.9) 0%,
+          rgba(0, 0, 0, 0.95) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.5s ease;
+        padding: 20px;
+        backdrop-filter: blur(10px);
+      }
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Confetti Effect */
+      .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #f093fb;
+        opacity: 0;
+      }
+
+      .modal-overlay.active .confetti {
+        animation: confettiFall 3s ease-out forwards;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          transform: translateY(-100vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      /* Kartu Surat dengan efek romantis */
+      .letter-card {
+        background: linear-gradient(135deg, #fff 0%, #ffe8f0 100%);
+        border-radius: 20px;
+        padding: 50px 35px;
+        max-width: 550px;
+        width: 100%;
+        text-align: center;
+        font-family: "Dancing Script", cursive;
+        color: #9d174d;
+        box-shadow: 0 25px 80px rgba(255, 105, 180, 0.5);
+        transform: scale(0.5) rotateY(90deg);
+        transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        position: relative;
+        border: 3px solid rgba(255, 182, 193, 0.5);
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-overlay.active .letter-card {
+        transform: scale(1) rotateY(0deg);
+      }
+
+      /* Rose decoration */
+      .rose {
+        font-size: 3rem;
+        position: absolute;
+        animation: roseFloat 3s ease-in-out infinite;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .rose.top-left {
+        top: -20px;
+        left: -20px;
+      }
+      .rose.top-right {
+        top: -20px;
+        right: -20px;
+        animation-delay: 1s;
+      }
+      .rose.bottom-left {
+        bottom: -20px;
+        left: -20px;
+        animation-delay: 2s;
+      }
+      .rose.bottom-right {
+        bottom: -20px;
+        right: -20px;
+        animation-delay: 1.5s;
+      }
+
+      @keyframes roseFloat {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-10px) rotate(10deg);
+        }
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        border: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        line-height: 1;
+        box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        z-index: 10;
+      }
+
+      .close-btn:hover {
+        background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        transform: rotate(90deg) scale(1.1);
+        box-shadow: 0 8px 25px rgba(245, 87, 108, 0.6);
+      }
+
+      .letter-content {
+        font-size: 1rem;
+        line-height: 1.8;
+        animation: fadeInUp 0.8s ease forwards;
+        animation-delay: 0.3s;
+        opacity: 0;
+        text-align: justify;
+        word-wrap: break-word;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Glowing text effect */
+      .glow-text {
+        animation: glow 2s ease-in-out infinite;
+      }
+
+      @keyframes glow {
+        0%,
+        100% {
+          text-shadow: 0 0 10px rgba(245, 87, 108, 0.5),
+            0 0 20px rgba(240, 147, 251, 0.3);
+        }
+        50% {
+          text-shadow: 0 0 20px rgba(245, 87, 108, 0.8),
+            0 0 30px rgba(240, 147, 251, 0.6);
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="flex flex-col items-center justify-center min-h-screen text-center px-4"
+  >
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts">
+      <div class="heart-float">💕</div>
+      <div class="heart-float">💖</div>
+      <div class="heart-float">💗</div>
+      <div class="heart-float">💝</div>
+      <div class="heart-float">💞</div>
+      <div class="heart-float">💓</div>
+    </div>
+
+    <div class="content-wrapper">
+      <img
+        src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExdzRpa3p5Zzk3YTZ5aHo5ZWo3a2VobXUwamR6ZTludnpvbno4MGh1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ch67rqHED7Ue8mKupV/giphy.gif"
+        alt="Maaf"
+        class="w-48 mb-6 rounded-2xl shadow-2xl mx-auto"
+      />
+
+      <h1 class="title-text text-3xl font-bold mb-4">
+        Haii Sayangku Cintakuuu 💕
+      </h1>
+
+      <p
+        class="text-white font-semibold mb-10 text-lg max-w-md mx-auto drop-shadow-lg"
+      >
+        Aku minta maaf ya... dari hati yang paling dalam 🥺
+      </p>
+
+      <div class="envelope-wrapper">
+        <div id="envelope" class="envelope">
+          <div class="envelope-flap"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="heart-icon">💖</div>
+        </div>
+      </div>
+
+      <p class="mt-10 text-white italic text-base drop-shadow-lg glow-text">
+        ✨ Klik amplopnya sayang... ada sesuatu spesial buat kamu ✨
+      </p>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal" class="modal-overlay">
+      <!-- Confetti -->
+      <div
+        class="confetti"
+        style="left: 10%; animation-delay: 0s; background: #f093fb"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 20%; animation-delay: 0.2s; background: #f5576c"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 30%; animation-delay: 0.4s; background: #ffd3a5"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 40%; animation-delay: 0.1s; background: #f093fb"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 50%; animation-delay: 0.3s; background: #f5576c"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 60%; animation-delay: 0.5s; background: #ffd3a5"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 70%; animation-delay: 0.2s; background: #f093fb"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 80%; animation-delay: 0.4s; background: #f5576c"
+      ></div>
+      <div
+        class="confetti"
+        style="left: 90%; animation-delay: 0.1s; background: #ffd3a5"
+      ></div>
+
+      <div class="letter-card">
+        <button id="closeBtn" class="close-btn">×</button>
+
+        <div class="rose top-left">🌹</div>
+        <div class="rose top-right">🌹</div>
+        <div class="rose bottom-left">🌹</div>
+        <div class="rose bottom-right">🌹</div>
+
+        <div
+          style="
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #f5576c;
+            line-height: 1.4;
+          "
+          class="glow-text"
+        >
+          Untuk pacar aku yang paling aku sayang 💖,
+        </div>
+
+        <div class="letter-content">
+          Sayang, aku tulis surat ini dengan hati yang penuh penyesalan. Maafin
+          aku ya, beneran maafin aku. Aku tahu akhir-akhir ini aku udah bikin
+          kamu ngerasa kesepian, ngerasa nggak diprioritaskan, dan mungkin
+          ngerasa aku nggak serius sama hubungan kita. Itu semua salah aku, dan
+          aku minta maaf dari lubuk hati yang paling dalam.
+          <br /><br />
+          Setiap kali kita berantem, setiap kali aku lihat kamu sedih atau
+          kecewa, rasanya kayak ada yang nyesakin dada aku. Aku nggak mau kita
+          terjebak dalam siklus pertengkaran ini terus-menerus. Aku rindu sama
+          kita yang dulu—yang bisa tertawa bareng, ngobrolin apa aja tanpa takut
+          salah paham, yang saling support tanpa ada jarak.
+          <br /><br />
+          Aku sadar, aku belum jadi pacar yang sempurna buat kamu. Mungkin aku
+          terlalu sibuk sama urusan sendiri, mungkin aku kurang perhatian, atau
+          mungkin aku kurang nunjukin seberapa besar arti kamu buat aku. Tapi
+          percaya deh sayang, kamu itu penting banget buat aku. Kamu bukan cuma
+          pacar, tapi kamu temen terbaik aku, tempat pulang aku, dan orang yang
+          paling bikin hidup aku berwarna.
+          <br /><br />
+          Aku janji, mulai sekarang aku bakal lebih baik. Aku bakal lebih
+          dengerin kamu, lebih kasih perhatian, dan lebih nunjukin kalau kamu
+          itu prioritas utama aku. Aku bakal lebih terbuka, lebih jujur, dan
+          nggak bakal biarin masalah kecil jadi besar. Karena aku sayang banget
+          sama kamu, dan aku nggak mau kehilangan kamu gara-gara kesalahan aku.
+          <br /><br />
+          Kamu adalah alasan aku senyum di pagi hari, kamu yang bikin hari-hari
+          aku lebih bermakna. Dan aku nggak bisa bayangin hidup tanpa kamu di
+          sisi aku. Jadi tolong, kasih aku satu kesempatan lagi untuk benerin
+          semua ini, untuk jadi pacar yang kamu butuhin dan yang kamu layak
+          dapatkan.
+        </div>
+
+        <div
+          style="
+            margin-top: 30px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f5576c;
+            line-height: 1.5;
+          "
+          class="glow-text"
+        >
+          Aku cinta kamu, sayang. Lebih dari yang bisa kata-kata ungkapkan.
+          <br />Maafin aku, dan biarkan aku buktikan kalau aku bisa jadi lebih
+          baik 💌
+        </div>
+
+        <div style="margin-top: 30px; font-size: 3rem">❤️ 💕 ❤️</div>
+      </div>
+    </div>
+
+    <script>
+      const envelope = document.getElementById("envelope");
+      const modal = document.getElementById("modal");
+      const closeBtn = document.getElementById("closeBtn");
+
+      envelope.addEventListener("click", () => {
+        envelope.classList.add("opening");
+        setTimeout(() => {
+          modal.classList.add("active");
+        }, 400);
+      });
+
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        modal.classList.remove("active");
+        envelope.classList.remove("opening");
+      });
+
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.remove("active");
+          envelope.classList.remove("opening");
+        }
+      });
+    </script>
+  </body>
+</html>
